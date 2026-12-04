@@ -46,7 +46,7 @@
     "@types/node": "26.6.6",
     "@willbooster/wb": "24.3.3",
     "oxlint": "1.95.0",
-    "oxlint-tsgolint": "7.0.2008"
+    "oxlint-tsgolint": "7.0.2009"
   },
   "peerDependencies": {
     "oxlint": ">=1.60.0",

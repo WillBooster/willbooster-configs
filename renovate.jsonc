@@ -10,7 +10,6 @@
       "matchDepTypes": ["action"],
       "matchPackageNames": ["!WillBooster/**"],
       "pinDigests": true,
-      "rangeStrategy": "replace",
     },
   ],
   "description": "Preset for use with WillBooster and WillBoosterLab repos",

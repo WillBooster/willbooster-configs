@@ -16,7 +16,7 @@
         "@types/bun": "1.4.5",
         "@types/node": "26.6.11",
         "@visulima/yaml": "2.0.0",
-        "@willbooster/wb": "24.3.6",
+        "@willbooster/wb": "24.4.1",
         "lefthook": "2.2.4",
         "oxlint": "1.96.0",
         "oxlint-tsgolint": "7.0.2009",
@@ -30,7 +30,7 @@
       "version": "0.0.0-semantically-released",
       "devDependencies": {
         "@types/babel__core": "7.20.5",
-        "@willbooster/wb": "24.3.6",
+        "@willbooster/wb": "24.4.1",
         "core-js": "3.49.0",
       },
       "peerDependencies": {
@@ -52,14 +52,14 @@
       "name": "@willbooster/biome-config",
       "version": "0.0.0-semantically-released",
       "devDependencies": {
-        "@willbooster/wb": "24.3.6",
+        "@willbooster/wb": "24.4.1",
       },
     },
     "packages/eslint-config-js": {
       "name": "@willbooster/eslint-config-js",
       "version": "0.0.0-semantically-released",
       "devDependencies": {
-        "@willbooster/wb": "24.3.6",
+        "@willbooster/wb": "24.4.1",
         "oxlint": "1.96.0",
         "oxlint-tsgolint": "7.0.2009",
       },
@@ -68,7 +68,7 @@
       "name": "@willbooster/eslint-config-js-react",
       "version": "0.0.0-semantically-released",
       "devDependencies": {
-        "@willbooster/wb": "24.3.6",
+        "@willbooster/wb": "24.4.1",
         "oxlint": "1.96.0",
         "oxlint-tsgolint": "7.0.2009",
         "react": "19.3.1",
@@ -89,7 +89,7 @@
         "@types/node": "26.6.11",
         "@types/react": "19.3.3",
         "@willbooster/shared": "*",
-        "@willbooster/wb": "24.3.6",
+        "@willbooster/wb": "24.4.1",
         "oxlint": "1.96.0",
         "oxlint-tsgolint": "7.0.2009",
         "react": "19.3.1",
@@ -109,7 +109,7 @@
         "@types/bun": "1.4.5",
         "@types/node": "26.6.11",
         "@willbooster/shared": "*",
-        "@willbooster/wb": "24.3.6",
+        "@willbooster/wb": "24.4.1",
         "oxlint": "1.96.0",
         "oxlint-tsgolint": "7.0.2009",
         "use-immer": "0.11.0",
@@ -129,7 +129,7 @@
         "@types/node": "26.6.11",
         "@types/react": "19.3.3",
         "@willbooster/shared": "*",
-        "@willbooster/wb": "24.3.6",
+        "@willbooster/wb": "24.4.1",
         "oxlint": "1.96.0",
         "oxlint-tsgolint": "7.0.2009",
         "react": "19.3.1",
@@ -143,7 +143,7 @@
       "name": "@willbooster/oxfmt-config",
       "version": "0.0.0-semantically-released",
       "devDependencies": {
-        "@willbooster/wb": "24.3.6",
+        "@willbooster/wb": "24.4.1",
       },
       "peerDependencies": {
         "oxfmt": ">=0.42.0",
@@ -158,7 +158,7 @@
         "@tsconfig/node-ts": "23.6.5",
         "@types/bun": "1.4.5",
         "@types/node": "26.6.11",
-        "@willbooster/wb": "24.3.6",
+        "@willbooster/wb": "24.4.1",
         "oxlint": "1.96.0",
         "oxlint-tsgolint": "7.0.2009",
       },
@@ -171,7 +171,7 @@
       "name": "@willbooster/prettier-config",
       "version": "0.0.0-semantically-released",
       "devDependencies": {
-        "@willbooster/wb": "24.3.6",
+        "@willbooster/wb": "24.4.1",
         "prettier": "3.10.1",
         "prettier-plugin-java": "2.12.0",
       },
@@ -189,7 +189,7 @@
         "@tsconfig/node-ts": "23.6.5",
         "@types/bun": "1.4.5",
         "@types/node": "26.6.11",
-        "@willbooster/wb": "24.3.6",
+        "@willbooster/wb": "24.4.1",
         "oxlint": "1.96.0",
         "oxlint-tsgolint": "7.0.2009",
       },
@@ -669,7 +669,7 @@
 
     "@willbooster/shared-lib": ["@willbooster/shared-lib@10.18.0", "", {}, "sha512-R3wgsiueBaFvWU/uj8JXCvq3nkRQPfsb7j2ShZlkgAHYodiOBQt13kXuj/kDiEI9YJTdn9b0UvchuV3JBootOw=="],
 
-    "@willbooster/wb": ["@willbooster/wb@24.3.6", "", { "dependencies": { "@textlint-rule/textlint-rule-no-invalid-control-character": "3.0.0", "@textlint/kernel": "16.1.3", "@textlint/module-interop": "16.1.3", "@textlint/textlint-plugin-markdown": "16.1.3", "chalk": "6.0.1", "code-gauge": "13.1.0", "dotenv": "18.0.10", "dotenv-expand": "13.0.0", "fast-glob": "3.3.3", "fastest-levenshtein": "1.0.16", "globby": "16.2.4", "jsonc-parser": "3.3.1", "semver": "7.8.6", "smol-toml": "1.9.1", "textlint-filter-rule-node-types": "1.1.0", "textlint-rule-ja-space-between-half-and-full-width": "3.1.0", "textlint-rule-no-zero-width-spaces": "1.0.2", "yaml": "2.9.1", "yargs": "18.2.0", "zod": "4.6.7" }, "bin": { "wb": "bin/index.js" } }, "sha512-PQiLKiDieWCyJ/z+33RYpdbfBrsyM9/3UAbc7chIfBIj/FeIIxVFHsndo1XYyog/xk71d3zc43sx+wQShEhH/A=="],
+    "@willbooster/wb": ["@willbooster/wb@24.4.1", "", { "dependencies": { "@textlint-rule/textlint-rule-no-invalid-control-character": "3.0.0", "@textlint/kernel": "16.1.3", "@textlint/module-interop": "16.1.3", "@textlint/textlint-plugin-markdown": "16.1.3", "chalk": "6.0.1", "code-gauge": "13.1.0", "dotenv": "18.0.10", "dotenv-expand": "13.0.0", "fast-glob": "3.3.3", "fastest-levenshtein": "1.0.16", "globby": "16.2.4", "jsonc-parser": "3.3.1", "semver": "7.8.6", "smol-toml": "1.9.1", "textlint-filter-rule-node-types": "1.1.0", "textlint-rule-ja-space-between-half-and-full-width": "3.1.0", "textlint-rule-no-zero-width-spaces": "1.0.2", "yaml": "2.9.1", "yargs": "18.2.0", "zod": "4.6.7" }, "bin": { "wb": "bin/index.js" } }, "sha512-9Dvfw+82MmvtTLv4+/JIHQtvNx6ht5Yl93XplkzEywRJ2liUjuaND1fDrgYAaGXcC9ZgZWSp4zbfZ1TyaAD6TA=="],
 
     "acorn": ["acorn@8.19.0", "", { "bin": { "acorn": "bin/acorn" } }, "sha512-oJlA3XiRm7Cyk6qFD2Jn8ak9B7jSy0qy00ADO3+8dpT0LSjFihQYv4C02LFCSYJV3Q37xYwwRy5m+IpIiUzqWw=="],
 

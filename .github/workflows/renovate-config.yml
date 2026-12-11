@@ -21,10 +21,10 @@ jobs:
   validate:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v7.0.1
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       # Renovate requires a recent Node version, and npm silently installs an ancient Renovate that
       # cannot even parse JSONC when the runner's Node is older, so install the pinned Node first.
-      - uses: jdx/mise-action@v5.5.0
+      - uses: jdx/mise-action@7e2b3c3d1450331892809a84e22e30e3f52c1e92 # v5.5.0
         with:
           cache: true
       # This file is a shared preset consumed via `extends`, so `--no-global` validates it as a repo

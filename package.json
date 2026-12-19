@@ -29,7 +29,7 @@
     "verify-full": "bun wb verify --full"
   },
   "devDependencies": {
-    "@anolilab/multi-semantic-release": "4.6.3",
+    "@anolilab/multi-semantic-release": "4.6.4",
     "@semantic-release/commit-analyzer": "13.0.1",
     "@semantic-release/github": "12.0.11",
     "@semantic-release/npm": "13.2.0",
@@ -40,7 +40,7 @@
     "@types/bun": "1.4.5",
     "@types/node": "26.6.12",
     "@visulima/yaml": "2.0.0",
-    "@willbooster/wb": "24.4.3",
+    "@willbooster/wb": "24.4.4",
     "lefthook": "2.3.2",
     "oxlint": "1.97.0",
     "oxlint-tsgolint": "7.0.2009",

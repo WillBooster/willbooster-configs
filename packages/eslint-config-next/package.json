@@ -39,7 +39,7 @@
     "@types/node": "26.6.12",
     "@types/react": "19.3.3",
     "@willbooster/shared": "*",
-    "@willbooster/wb": "24.4.6",
+    "@willbooster/wb": "24.6.0",
     "oxlint": "1.97.0",
     "oxlint-tsgolint": "7.0.2009",
     "react": "19.3.1",

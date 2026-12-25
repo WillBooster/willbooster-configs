@@ -215,13 +215,6 @@
       "minimumReleaseAge": "0 days",
     },
     {
-      "description": "Hold a wb major as long as cf and wrangler, so that the cf version it needs is already eligible for the same pull request",
-      "matchDatasources": ["npm"],
-      "matchPackageNames": ["@willbooster/wb"],
-      "matchUpdateTypes": ["major"],
-      "minimumReleaseAge": "7 days",
-    },
-    {
       "matchDepTypes": ["overrides", "resolutions"],
       "enabled": true,
     },

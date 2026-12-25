@@ -79,10 +79,10 @@
       "minimumReleaseAge": "7 days",
     },
     {
-      "description": "The images appear some minutes after the GitHub release, and Renovate does not wait for the other members of a group, so without the extra hour a run in between would update mise.toml alone",
+      "description": "The images appear some minutes after the GitHub release, and Renovate does not wait for the other members of a group, so without the extra minutes a run in between would update mise.toml alone; an image updated alone is harmless, because wb then only gets a newer Bun",
       "matchDatasources": ["github-releases"],
       "matchPackageNames": ["oven-sh/bun"],
-      "minimumReleaseAge": "7 days 1 hour",
+      "minimumReleaseAge": "7 days 15 minutes",
     },
     {
       "description": "@cloudflare/vite-plugin 1.x still gets releases, and 2.x needs a migration to cloudflare.config.ts",

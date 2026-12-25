@@ -39,9 +39,9 @@
       "minimumReleaseAge": "7 days",
     },
     {
-      "description": "The Railway CLI from mise.toml waits as long as its npm package does",
-      "matchDatasources": ["github-releases"],
-      "matchPackageNames": ["railwayapp/cli"],
+      "description": "Tools in mise.toml that mise downloads from GitHub or conda-forge. Their datasources report release dates, unlike java-version and dart-version, where a release age would stop every update",
+      "matchManagers": ["mise"],
+      "matchDatasources": ["github-releases", "github-tags", "conda"],
       "minimumReleaseAge": "7 days",
     },
     {
@@ -68,6 +68,21 @@
       "groupSlug": "wb-cf",
       "matchPackageNames": ["@willbooster/wb", "cf", "wrangler", "@cloudflare/vite-plugin"],
       "separateMajorMinor": false,
+    },
+    {
+      "description": "A container runs wb with the Bun of its image, and wb stops at startup when that Bun is too old, so mise.toml and the images must get a new Bun in the same pull request",
+      "groupName": "bun",
+      "groupSlug": "bun",
+      "matchDatasources": ["github-releases", "docker"],
+      "matchPackageNames": ["oven-sh/bun", "{docker.io/,index.docker.io/,}oven/bun"],
+      "matchUpdateTypes": ["major", "minor", "patch"],
+      "minimumReleaseAge": "7 days",
+    },
+    {
+      "description": "The images appear some minutes after the GitHub release, and Renovate does not wait for the other members of a group, so without the extra minutes a run in between would update mise.toml alone; an image updated alone is harmless, because wb then only gets a newer Bun",
+      "matchDatasources": ["github-releases"],
+      "matchPackageNames": ["oven-sh/bun"],
+      "minimumReleaseAge": "7 days 15 minutes",
     },
     {
       "description": "@cloudflare/vite-plugin 1.x still gets releases, and 2.x needs a migration to cloudflare.config.ts",

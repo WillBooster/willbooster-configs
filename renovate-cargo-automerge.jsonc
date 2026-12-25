@@ -1,0 +1,13 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "description": "Opt-in addition to renovate.jsonc or renovate-base.jsonc, listed after it in `extends`, that automerges Cargo updates and turns on Cargo lockfile maintenance",
+  // Nobody reads new build scripts before they are merged, and minimumReleaseAge does not cover the
+  // transitive crates of an update, so extend this only in a repository where the `test-rust` job of
+  // WillBooster/reusable-workflows, which rejects crates.io versions younger than 7 days, is a required
+  // status check and covers every Cargo.lock.
+  "cargo": {
+    // A branch of its own, so that a crate the check rejects does not hold back the other lock files.
+    "lockFileMaintenance": { "enabled": true, "branchTopic": "cargo-lock-file-maintenance" },
+    "automerge": true,
+  },
+}

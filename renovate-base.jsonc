@@ -39,11 +39,10 @@
       "minimumReleaseAge": "7 days",
     },
     {
-      "description": ["Keep pinned conda Bash available through mise without the unsupported Renovate package lookup"],
+      "description": "mise installs conda tools from the conda-forge channel and omits it from the tool name, but the anaconda.org API that Renovate queries needs it",
       "matchManagers": ["mise"],
       "matchDatasources": ["conda"],
-      "matchPackageNames": ["bash"],
-      "enabled": false,
+      "overridePackageName": "conda-forge/{{{packageName}}}",
     },
     {
       "groupName": "all patch dependencies",
@@ -56,6 +55,19 @@
       "groupSlug": "all-minor",
       "matchPackageNames": ["*"],
       "matchUpdateTypes": ["minor"],
+    },
+    {
+      "description": "wb works only with certain cf and @cloudflare/vite-plugin versions, so an update of wb alone can break a repository's Cloudflare commands; separateMajorMinor would put a wb major and a cf minor into two pull requests",
+      "groupName": "wb and cf",
+      "groupSlug": "wb-cf",
+      "matchPackageNames": ["@willbooster/wb", "cf", "wrangler", "@cloudflare/vite-plugin"],
+      "separateMajorMinor": false,
+    },
+    {
+      "description": "@cloudflare/vite-plugin 1.x still gets releases, and 2.x needs a migration to cloudflare.config.ts",
+      "matchPackageNames": ["@cloudflare/vite-plugin"],
+      "matchCurrentVersion": "/^1\\./",
+      "separateMajorMinor": true,
     },
     {
       "description": "A grouped branch automerges only when every upgrade in it does, so keep the non-automerged Cargo updates out of the cross-manager patch/minor groups above",
@@ -192,9 +204,14 @@
       "description": "Custom replacement for group:prismaMonorepo",
       "groupName": "prisma monorepo",
       "groupSlug": "prisma-monorepo",
-      "matchSourceUrls": ["https://github.com/prisma/prisma**"],
+      "matchPackageNames": ["prisma", "@prisma/**"],
       "matchUpdateTypes": ["major", "minor", "patch"],
       "prPriority": 5,
+    },
+    {
+      "groupName": "blitz",
+      "groupSlug": "blitz",
+      "matchPackageNames": ["blitz", "@blitzjs/**"],
     },
     {
       "description": "Allow immediate updates for preapproved npm packages",
@@ -247,14 +264,6 @@
       "allowedVersions": "/^\\d+\\.\\d+\\.\\d+(?:-[a-z]+\\.\\d+)?$/",
     },
     {
-      "matchPackageNames": ["eslint", "@types/eslint"],
-      "enabled": false,
-    },
-    {
-      "matchPackageNames": ["@blitzjs/auth", "@blitzjs/next", "@blitzjs/rpc", "blitz"],
-      "enabled": false,
-    },
-    {
       "description": "Automatically merge Docker digest updates",
       "matchUpdateTypes": ["digest"],
       "matchDatasources": ["docker"],
@@ -285,19 +294,9 @@
       "rangeStrategy": "replace",
     },
     {
-      "description": "Cap semantic-release below 26 in the repositories using @anolilab/multi-semantic-release until it stops importing removed internal modules (lib/git.js, lib/get-config.js)",
-      "matchRepositories": [
-        "WillBooster/exercode-problem-utils",
-        "WillBooster/shared",
-        "WillBooster/willbooster-configs",
-      ],
-      "matchDatasources": ["npm"],
-      "matchPackageNames": ["semantic-release"],
-      "allowedVersions": "<26",
-    },
-    {
-      "matchPackageNames": ["prisma", "@prisma/client"],
-      "enabled": false,
+      "description": "Keep Prisma below 7 until wb supports it, since CI can pass while production breaks: once the URL moves to prisma.config.ts, as Prisma 7 requires, a relative SQLite path resolves against the project root instead of prisma/, so the deployed app opens a new, empty database; wb also passes `--url` to `prisma db execute`, which Prisma 7 no longer has",
+      "matchPackageNames": ["prisma", "@prisma/**"],
+      "allowedVersions": "<7",
     },
   ],
   "schedule": ["after 5am on Saturday"],

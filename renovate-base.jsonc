@@ -64,6 +64,12 @@
       "separateMajorMinor": false,
     },
     {
+      "description": "@cloudflare/vite-plugin 1.x still gets releases, and 2.x needs a migration to cloudflare.config.ts",
+      "matchPackageNames": ["@cloudflare/vite-plugin"],
+      "matchCurrentVersion": "/^1\\./",
+      "separateMajorMinor": true,
+    },
+    {
       "description": "A grouped branch automerges only when every upgrade in it does, so keep the non-automerged Cargo updates out of the cross-manager patch/minor groups above",
       "groupName": "cargo dependencies",
       "groupSlug": "cargo",

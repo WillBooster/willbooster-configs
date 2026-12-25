@@ -57,6 +57,13 @@
       "matchUpdateTypes": ["minor"],
     },
     {
+      "description": "wb works only with certain cf versions, so an update of wb alone can break a repository's Cloudflare commands; separateMajorMinor would put a wb major and a cf minor into two pull requests",
+      "groupName": "wb and cf",
+      "groupSlug": "wb-cf",
+      "matchPackageNames": ["@willbooster/wb", "cf", "wrangler"],
+      "separateMajorMinor": false,
+    },
+    {
       "description": "A grouped branch automerges only when every upgrade in it does, so keep the non-automerged Cargo updates out of the cross-manager patch/minor groups above",
       "groupName": "cargo dependencies",
       "groupSlug": "cargo",

@@ -57,10 +57,10 @@
       "matchUpdateTypes": ["minor"],
     },
     {
-      "description": "wb works only with certain cf versions, so an update of wb alone can break a repository's Cloudflare commands; separateMajorMinor would put a wb major and a cf minor into two pull requests",
+      "description": "wb works only with certain cf and @cloudflare/vite-plugin versions, so an update of wb alone can break a repository's Cloudflare commands; separateMajorMinor would put a wb major and a cf minor into two pull requests",
       "groupName": "wb and cf",
       "groupSlug": "wb-cf",
-      "matchPackageNames": ["@willbooster/wb", "cf", "wrangler"],
+      "matchPackageNames": ["@willbooster/wb", "cf", "wrangler", "@cloudflare/vite-plugin"],
       "separateMajorMinor": false,
     },
     {
@@ -198,9 +198,14 @@
       "description": "Custom replacement for group:prismaMonorepo",
       "groupName": "prisma monorepo",
       "groupSlug": "prisma-monorepo",
-      "matchSourceUrls": ["https://github.com/prisma/prisma**"],
+      "matchPackageNames": ["prisma", "@prisma/**"],
       "matchUpdateTypes": ["major", "minor", "patch"],
       "prPriority": 5,
+    },
+    {
+      "groupName": "blitz",
+      "groupSlug": "blitz",
+      "matchPackageNames": ["blitz", "@blitzjs/**"],
     },
     {
       "description": "Allow immediate updates for preapproved npm packages",
@@ -281,6 +286,11 @@
     {
       "matchPackageNames": ["zod"],
       "rangeStrategy": "replace",
+    },
+    {
+      "description": "Keep Prisma below 7 until wb supports it, since CI can pass while production breaks: once the URL moves to prisma.config.ts, as Prisma 7 requires, a relative SQLite path resolves against the project root instead of prisma/, so the deployed app opens a new, empty database; wb also passes `--url` to `prisma db execute`, which Prisma 7 no longer has",
+      "matchPackageNames": ["prisma", "@prisma/**"],
+      "allowedVersions": "<7",
     },
   ],
   "schedule": ["after 5am on Saturday"],

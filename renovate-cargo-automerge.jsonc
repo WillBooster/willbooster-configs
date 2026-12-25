@@ -5,7 +5,9 @@
   // transitive crates of an update, so extend this only in a repository where the `test-rust` job of
   // WillBooster/reusable-workflows, which rejects crates.io versions younger than 7 days, is a required
   // status check and covers every Cargo.lock, and where no Cargo.toml has a git dependency without a
-  // fixed `rev` or `tag`, which lockfile maintenance would move to its latest commit.
+  // fixed `rev` or `tag`, which lockfile maintenance would move to its latest commit. The job exempts the
+  // organization's own willbooster-tree-sitter crates, so a repository whose Cargo.lock contains one must also
+  // turn `cargo.lockFileMaintenance` off, which would merge their new versions without any wait.
   "cargo": {
     // A branch of its own, so that a crate the check rejects does not hold back the other lock files.
     "lockFileMaintenance": { "enabled": true, "branchTopic": "cargo-lock-file-maintenance" },
@@ -16,6 +18,12 @@
       "description": "The age check covers only crates.io, and an update of a git dependency can be a commit made moments ago",
       "matchManagers": ["cargo"],
       "matchDatasources": ["!crate"],
+      "automerge": false,
+    },
+    {
+      "description": "The age check exempts these crates",
+      "matchManagers": ["cargo"],
+      "matchPackageNames": ["willbooster-tree-sitter**"],
       "automerge": false,
     },
   ],

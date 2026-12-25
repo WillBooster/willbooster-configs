@@ -4,10 +4,19 @@
   // Nobody reads new build scripts before they are merged, and minimumReleaseAge does not cover the
   // transitive crates of an update, so extend this only in a repository where the `test-rust` job of
   // WillBooster/reusable-workflows, which rejects crates.io versions younger than 7 days, is a required
-  // status check and covers every Cargo.lock.
+  // status check and covers every Cargo.lock, and where no Cargo.toml has a git dependency without a
+  // fixed `rev` or `tag`, which lockfile maintenance would move to its latest commit.
   "cargo": {
     // A branch of its own, so that a crate the check rejects does not hold back the other lock files.
     "lockFileMaintenance": { "enabled": true, "branchTopic": "cargo-lock-file-maintenance" },
     "automerge": true,
   },
+  "packageRules": [
+    {
+      "description": "The age check covers only crates.io, and an update of a git dependency can be a commit made moments ago",
+      "matchManagers": ["cargo"],
+      "matchDatasources": ["!crate"],
+      "automerge": false,
+    },
+  ],
 }

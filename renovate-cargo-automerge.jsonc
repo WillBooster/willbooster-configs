@@ -11,7 +11,11 @@
   // not pinned by `rev` to a full commit hash (a tag can be moved).
   "cargo": {
     // A branch of its own, so that a crate the check rejects does not hold back the other lock files.
-    "lockFileMaintenance": { "enabled": true, "branchTopic": "cargo-lock-file-maintenance" },
+    "lockFileMaintenance": {
+      "enabled": true,
+      "branchTopic": "cargo-lock-file-maintenance",
+      "commitMessageAction": "Cargo lock file maintenance",
+    },
     "automerge": true,
   },
   // A group of their own, because a grouped branch automerges only when every upgrade in it does.

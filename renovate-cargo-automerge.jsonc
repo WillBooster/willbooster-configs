@@ -4,24 +4,30 @@
   // Nobody reads new build scripts before they are merged, and minimumReleaseAge does not cover the
   // transitive crates of an update, so extend this only in a repository where the `test-rust` job of
   // WillBooster/reusable-workflows, which rejects crates.io versions younger than 7 days, is a required
-  // status check and covers every Cargo.lock, and where no Cargo.toml has a git dependency without a
-  // fixed `rev` or `tag`, which lockfile maintenance would move to its latest commit. The job exempts the
-  // organization's own willbooster-tree-sitter crates, so a repository whose Cargo.lock contains one must also
-  // turn `cargo.lockFileMaintenance` off, which would merge their new versions without any wait.
+  // status check and covers every Cargo.lock.
+  // The job checks neither git sources nor the organization's own willbooster-tree-sitter crates, and
+  // lockfile maintenance merges new commits and versions of them unseen. So also turn
+  // `cargo.lockFileMaintenance` off where a Cargo.lock contains such a crate, or a `git+` source that is
+  // not pinned by `rev` to a full commit hash (a tag can be moved).
   "cargo": {
     // A branch of its own, so that a crate the check rejects does not hold back the other lock files.
     "lockFileMaintenance": { "enabled": true, "branchTopic": "cargo-lock-file-maintenance" },
     "automerge": true,
   },
+  // A group of their own, because a grouped branch automerges only when every upgrade in it does.
   "packageRules": [
     {
       "description": "The age check covers only crates.io, and an update of a git dependency can be a commit made moments ago",
+      "groupName": "cargo dependencies without an age check",
+      "groupSlug": "cargo-unchecked",
       "matchManagers": ["cargo"],
       "matchDatasources": ["!crate"],
       "automerge": false,
     },
     {
       "description": "The age check exempts these crates",
+      "groupName": "cargo dependencies without an age check",
+      "groupSlug": "cargo-unchecked",
       "matchManagers": ["cargo"],
       "matchPackageNames": ["willbooster-tree-sitter**"],
       "automerge": false,

@@ -39,11 +39,10 @@
       "minimumReleaseAge": "7 days",
     },
     {
-      "description": ["Keep pinned conda Bash available through mise without the unsupported Renovate package lookup"],
+      "description": "mise installs conda tools from the conda-forge channel and omits it from the tool name, but the anaconda.org API that Renovate queries needs it",
       "matchManagers": ["mise"],
       "matchDatasources": ["conda"],
-      "matchPackageNames": ["bash"],
-      "enabled": false,
+      "overridePackageName": "conda-forge/{{{packageName}}}",
     },
     {
       "groupName": "all patch dependencies",
@@ -247,14 +246,6 @@
       "allowedVersions": "/^\\d+\\.\\d+\\.\\d+(?:-[a-z]+\\.\\d+)?$/",
     },
     {
-      "matchPackageNames": ["eslint", "@types/eslint"],
-      "enabled": false,
-    },
-    {
-      "matchPackageNames": ["@blitzjs/auth", "@blitzjs/next", "@blitzjs/rpc", "blitz"],
-      "enabled": false,
-    },
-    {
       "description": "Automatically merge Docker digest updates",
       "matchUpdateTypes": ["digest"],
       "matchDatasources": ["docker"],
@@ -283,21 +274,6 @@
     {
       "matchPackageNames": ["zod"],
       "rangeStrategy": "replace",
-    },
-    {
-      "description": "Cap semantic-release below 26 in the repositories using @anolilab/multi-semantic-release until it stops importing removed internal modules (lib/git.js, lib/get-config.js)",
-      "matchRepositories": [
-        "WillBooster/exercode-problem-utils",
-        "WillBooster/shared",
-        "WillBooster/willbooster-configs",
-      ],
-      "matchDatasources": ["npm"],
-      "matchPackageNames": ["semantic-release"],
-      "allowedVersions": "<26",
-    },
-    {
-      "matchPackageNames": ["prisma", "@prisma/client"],
-      "enabled": false,
     },
   ],
   "schedule": ["after 5am on Saturday"],

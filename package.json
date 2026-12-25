@@ -29,11 +29,11 @@
     "verify-full": "bun wb verify --full"
   },
   "devDependencies": {
-    "@anolilab/multi-semantic-release": "4.6.4",
-    "@semantic-release/commit-analyzer": "13.0.1",
-    "@semantic-release/github": "12.0.11",
-    "@semantic-release/npm": "13.2.0",
-    "@semantic-release/release-notes-generator": "14.1.1",
+    "@anolilab/multi-semantic-release": "4.6.6",
+    "@semantic-release/commit-analyzer": "14.0.0",
+    "@semantic-release/github": "13.0.0",
+    "@semantic-release/npm": "14.0.0",
+    "@semantic-release/release-notes-generator": "15.0.1",
     "@tsconfig/bun": "1.0.12",
     "@tsconfig/node-lts": "26.0.1",
     "@tsconfig/node-ts": "23.6.5",
@@ -46,10 +46,7 @@
     "oxlint-tsgolint": "7.0.2009",
     "prettier": "3.10.2",
     "prettier-plugin-java": "2.12.0",
-    "semantic-release": "25.0.9"
-  },
-  "overrides": {
-    "cross-spawn": "7.1.2"
+    "semantic-release": "26.0.2"
   },
   "prettier": "./packages/prettier-config/.prettierrc.json"
 }

@@ -70,13 +70,19 @@
       "separateMajorMinor": false,
     },
     {
-      "description": "A container runs wb with the Bun of its image, and wb stops at startup when that Bun is too old, so mise.toml and the images must get a new Bun in the same pull request, which takes the same waiting time in both",
+      "description": "A container runs wb with the Bun of its image, and wb stops at startup when that Bun is too old, so mise.toml and the images must get a new Bun in the same pull request",
       "groupName": "bun",
       "groupSlug": "bun",
       "matchDatasources": ["github-releases", "docker"],
       "matchPackageNames": ["oven-sh/bun", "oven/bun"],
       "matchUpdateTypes": ["major", "minor", "patch"],
       "minimumReleaseAge": "7 days",
+    },
+    {
+      "description": "The images appear some minutes after the GitHub release, and Renovate does not wait for the other members of a group, so without the extra hour a run in between would update mise.toml alone",
+      "matchDatasources": ["github-releases"],
+      "matchPackageNames": ["oven-sh/bun"],
+      "minimumReleaseAge": "7 days 1 hour",
     },
     {
       "description": "@cloudflare/vite-plugin 1.x still gets releases, and 2.x needs a migration to cloudflare.config.ts",

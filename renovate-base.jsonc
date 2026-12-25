@@ -74,7 +74,7 @@
       "groupName": "bun",
       "groupSlug": "bun",
       "matchDatasources": ["github-releases", "docker"],
-      "matchPackageNames": ["oven-sh/bun", "oven/bun"],
+      "matchPackageNames": ["oven-sh/bun", "{docker.io/,index.docker.io/,}oven/bun"],
       "matchUpdateTypes": ["major", "minor", "patch"],
       "minimumReleaseAge": "7 days",
     },

@@ -39,6 +39,12 @@
       "minimumReleaseAge": "7 days",
     },
     {
+      "description": "The Railway CLI from mise.toml waits as long as its npm package does",
+      "matchDatasources": ["github-releases"],
+      "matchPackageNames": ["railwayapp/cli"],
+      "minimumReleaseAge": "7 days",
+    },
+    {
       "description": "mise installs conda tools from the conda-forge channel and omits it from the tool name, but the anaconda.org API that Renovate queries needs it",
       "matchManagers": ["mise"],
       "matchDatasources": ["conda"],

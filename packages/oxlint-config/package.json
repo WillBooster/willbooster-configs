@@ -44,7 +44,7 @@
     "@tsconfig/node-ts": "23.6.5",
     "@types/bun": "1.5.0",
     "@types/node": "26.6.12",
-    "@willbooster/wb": "24.6.0",
+    "@willbooster/wb": "25.1.2",
     "oxlint": "1.98.0",
     "oxlint-tsgolint": "7.1.2000"
   },

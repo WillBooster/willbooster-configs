@@ -31,8 +31,8 @@
   "devDependencies": {
     "@anolilab/multi-semantic-release": "4.6.6",
     "@semantic-release/commit-analyzer": "14.0.0",
-    "@semantic-release/github": "13.0.0",
-    "@semantic-release/npm": "14.0.0",
+    "@semantic-release/github": "13.0.2",
+    "@semantic-release/npm": "14.0.1",
     "@semantic-release/release-notes-generator": "15.0.1",
     "@tsconfig/bun": "1.0.12",
     "@tsconfig/node-lts": "26.0.1",
@@ -46,7 +46,7 @@
     "oxlint-tsgolint": "7.1.2000",
     "prettier": "3.10.3",
     "prettier-plugin-java": "2.12.0",
-    "semantic-release": "26.0.2"
+    "semantic-release": "26.0.3"
   },
   "prettier": "./packages/prettier-config/.prettierrc.json"
 }

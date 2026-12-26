@@ -45,6 +45,17 @@
       "minimumReleaseAge": "7 days",
     },
     {
+      "description": "Docker Hub reports only the last push of a tag, and each rebuild moves it. The wait still ends, because a tag is rebuilt often only while its version is the newest one, and Renovate then offers the version before it",
+      "matchDatasources": ["docker"],
+      "minimumReleaseAge": "7 days",
+    },
+    {
+      "description": "Only Docker Hub reports dates, so an image from any other registry would wait forever. Images from Docker Hub must keep requiring one, because Renovate continues without some dates when Docker Hub fails halfway",
+      "matchDatasources": ["docker"],
+      "matchPackageNames": ["/^[^/]+[.:][^/]*\\//", "!/^(?:index\\.|registry-1\\.)?docker\\.io\\//"],
+      "minimumReleaseAgeBehaviour": "timestamp-optional",
+    },
+    {
       "description": "mise installs conda tools from the conda-forge channel and omits it from the tool name, but the anaconda.org API that Renovate queries needs it",
       "matchManagers": ["mise"],
       "matchDatasources": ["conda"],

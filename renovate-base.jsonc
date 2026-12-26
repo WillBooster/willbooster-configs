@@ -45,17 +45,6 @@
       "minimumReleaseAge": "7 days",
     },
     {
-      "description": "Docker Hub reports only the last push of a tag, and each rebuild moves it. The wait still ends, because a tag is rebuilt often only while its version is the newest one, and Renovate then offers the version before it",
-      "matchDatasources": ["docker"],
-      "minimumReleaseAge": "7 days",
-    },
-    {
-      "description": "Only Docker Hub reports dates, so an image from any other registry would wait forever. Images from Docker Hub must keep requiring one, because Renovate continues without some dates when Docker Hub fails halfway",
-      "matchDatasources": ["docker"],
-      "matchPackageNames": ["/^[^/]+[.:][^/]*\\//", "!/^(?:index\\.|registry-1\\.)?docker\\.io\\//"],
-      "minimumReleaseAgeBehaviour": "timestamp-optional",
-    },
-    {
       "description": "mise installs conda tools from the conda-forge channel and omits it from the tool name, but the anaconda.org API that Renovate queries needs it",
       "matchManagers": ["mise"],
       "matchDatasources": ["conda"],
@@ -266,6 +255,22 @@
       "matchDepTypes": ["overrides", "resolutions"],
       "matchDepNames": ["clear-any-console", "http"],
       "enabled": false,
+    },
+    {
+      "description": "Docker Hub reports only the last push of a tag, other registries report no date, and a tag can be rebuilt more often than every 7 days, so a strict wait could hide an update forever. flexible opens the pull request at once, and anyone can merge it before Renovate does. A rule with matchUpdateTypes cannot set internalChecksFilter, because Renovate reads it before it knows the update type",
+      "matchDatasources": ["docker"],
+      "matchPackageNames": ["!{docker.io/,index.docker.io/,}oven/bun"],
+      "internalChecksFilter": "flexible",
+    },
+    {
+      "description": "GitHub's own auto-merge ignores the check renovate/stability-days, which is not required in the repositories, so Renovate must merge these pull requests itself; a group would make other updates wait for the image",
+      "matchDatasources": ["docker"],
+      "matchPackageNames": ["!{docker.io/,index.docker.io/,}oven/bun"],
+      "matchUpdateTypes": ["major", "minor", "patch"],
+      "minimumReleaseAge": "7 days",
+      "platformAutomerge": false,
+      "groupName": null,
+      "groupSlug": null,
     },
     {
       "groupName": "willbooster-config",

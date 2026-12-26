@@ -257,6 +257,14 @@
       "enabled": false,
     },
     {
+      "groupName": "willbooster-config",
+      "matchPackageNames": ["/^@willbooster/.*config/"],
+    },
+    {
+      "groupName": "python",
+      "matchPackageNames": ["python"],
+    },
+    {
       "description": "Docker Hub reports only the last push of a tag, other registries report no date, and a tag can be rebuilt more often than every 7 days, so a strict wait could hide an update forever. flexible opens the pull request at once, and anyone can merge it before Renovate does. A rule with matchUpdateTypes cannot set internalChecksFilter, because Renovate reads it before it knows the update type",
       "matchDatasources": ["docker"],
       "matchPackageNames": ["!{docker.io/,index.docker.io/,}oven/bun"],
@@ -271,14 +279,6 @@
       "platformAutomerge": false,
       "groupName": null,
       "groupSlug": null,
-    },
-    {
-      "groupName": "willbooster-config",
-      "matchPackageNames": ["/^@willbooster/.*config/"],
-    },
-    {
-      "groupName": "python",
-      "matchPackageNames": ["python"],
     },
     {
       "ignoreUnstable": false,

@@ -8,7 +8,7 @@
   // Let Renovate rebase before merging. A mixed group takes its branch settings from one update.
   "platformAutomerge": false,
   "prBodyNotes": [
-    "Before pushing a fix, wait for `renovate/stability-days` to pass where present. Renovate stops updating that check and managing the branch after you push. Keep your fix up to date with the base branch and arrange a manual merge after CI and any required review. If you pushed early, verify the applicable release age at the source before merging.",
+    "If you push a fix, Renovate stops updating this branch and its `renovate/stability-days` check. Keep the branch up to date and arrange a manual merge after CI and any required review. Before merging, verify the applicable minimum age at the release source if the check is missing or pending. If no date is available, request a manual decision.",
   ],
   "packageRules": [
     {

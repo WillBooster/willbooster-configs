@@ -7,6 +7,9 @@
   // GitHub can merge two green PRs tested against the same base, leaving duplicate paths in bun.lock.
   // Let Renovate rebase before merging. A mixed group takes its branch settings from one update.
   "platformAutomerge": false,
+  "prBodyNotes": [
+    "If you push a fix to this branch, Renovate stops updating and merging it. Bring it up to date with the base branch and merge it once the checks and release-age requirements pass.",
+  ],
   "packageRules": [
     {
       "matchManagers": ["github-actions"],

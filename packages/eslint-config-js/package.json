@@ -31,7 +31,7 @@
   },
   "devDependencies": {
     "@willbooster/wb": "24.6.0",
-    "oxlint": "1.97.0",
-    "oxlint-tsgolint": "7.0.2009"
+    "oxlint": "1.98.0",
+    "oxlint-tsgolint": "7.1.2000"
   }
 }

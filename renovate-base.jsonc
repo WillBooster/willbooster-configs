@@ -265,10 +265,10 @@
       "matchPackageNames": ["python"],
     },
     {
-      "description": "Docker Hub reports only the last push of a tag, other registries report no date, and a tag can be rebuilt more often than every 7 days, so a strict wait could hide an update forever. flexible opens the pull request at once, and anyone can merge it before Renovate does. A rule with matchUpdateTypes cannot set internalChecksFilter, because Renovate reads it before it knows the update type",
+      "description": "Docker Hub reports only the last push of a tag, other registries report no date, and a tag can be rebuilt more often than every 7 days, so strict could hide an update forever. none opens a pull request for the newest version at once, and anyone can merge it before Renovate does; flexible could combine an older image with a newer version in mise.toml. A rule with matchUpdateTypes cannot set internalChecksFilter, because Renovate reads it before it knows the update type",
       "matchDatasources": ["docker"],
       "matchPackageNames": ["!{docker.io/,index.docker.io/,}oven/bun"],
-      "internalChecksFilter": "flexible",
+      "internalChecksFilter": "none",
     },
     {
       "description": "GitHub's own auto-merge ignores the check renovate/stability-days, which is not required in the repositories, so Renovate must merge these pull requests itself; a group would make other updates wait for the image",
@@ -279,6 +279,14 @@
       "platformAutomerge": false,
       "groupName": null,
       "groupSlug": null,
+    },
+    {
+      "description": "Dockerfiles can require the version of mise.toml, so the tool waits for its image where a repository has one. The settings of a branch come from one of its updates, so platformAutomerge must be off for all of them",
+      "groupName": "{{{depName}}}",
+      "groupSlug": "{{{depName}}}",
+      "matchDepNames": ["node", "python", "ruby"],
+      "matchUpdateTypes": ["major", "minor", "patch"],
+      "platformAutomerge": false,
     },
     {
       "ignoreUnstable": false,

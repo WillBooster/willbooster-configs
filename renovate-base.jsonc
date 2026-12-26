@@ -282,9 +282,9 @@
     },
     {
       "description": "Dockerfiles can require the version of mise.toml, so both are updated together. node and ruby have no release age on purpose, so an update can still run ahead of an image that is not published yet; the image then joins the pull request if it is still open. The settings of a branch come from one of its updates, so platformAutomerge must be off for all of them",
-      "groupName": "{{{depName}}}",
-      "groupSlug": "{{{depName}}}",
-      "matchDepNames": ["node", "python", "ruby"],
+      "groupName": "{{{replace '^.*/' '' depName}}}",
+      "groupSlug": "{{{replace '^.*/' '' depName}}}",
+      "matchDepNames": ["{,docker.io/,docker.io/library/,index.docker.io/,index.docker.io/library/}{node,python,ruby}"],
       "matchUpdateTypes": ["major", "minor", "patch"],
       "platformAutomerge": false,
     },

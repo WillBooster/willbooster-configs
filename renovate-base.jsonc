@@ -320,7 +320,6 @@
       "groupName": null,
       "groupSlug": null,
       "automerge": true,
-      "automergeType": "branch",
       "automergeStrategy": "squash",
     },
     {
@@ -339,7 +338,6 @@
       "groupSlug": null,
       "minimumReleaseAge": "7 days",
       "automerge": true,
-      "automergeType": "branch",
       "automergeStrategy": "squash",
     },
     {

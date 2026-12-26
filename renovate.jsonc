@@ -4,6 +4,12 @@
   // relative preset reference there, so the absolute form is required. It always reads
   // renovate-base.jsonc from the default branch, so consumers must not pin this preset to a tag or commit.
   "extends": ["github>WillBooster/willbooster-configs:renovate-base.jsonc"],
+  // GitHub can merge two green PRs tested against the same base, leaving duplicate paths in bun.lock.
+  // Let Renovate rebase before merging. A mixed group takes its branch settings from one update.
+  "platformAutomerge": false,
+  "prBodyNotes": [
+    "If you push a fix, Renovate stops updating this branch and its `renovate/stability-days` check. Keep the branch up to date and arrange a manual merge after CI and any required review. Before merging, verify the applicable minimum age at the release source if the check is missing or pending. If no date is available, request a manual decision.",
+  ],
   "packageRules": [
     {
       "matchManagers": ["github-actions"],

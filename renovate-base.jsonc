@@ -128,10 +128,11 @@
       "description": "The wasm-bindgen CLI in mise.toml must have exactly the version of the wasm-bindgen crate, and js-sys and the other crates of its workspace require one exact version of it, so Cargo rejects an update of one of them alone",
       "groupName": "wasm-bindgen",
       "groupSlug": "wasm-bindgen",
-      "matchDatasources": ["crate", "github-releases"],
+      "matchDatasources": ["crate", "github-releases", "github-tags"],
       "matchPackageNames": [
         "js-sys",
         "wasm-bindgen",
+        "wasm-bindgen-cli",
         "wasm-bindgen-futures",
         "wasm-bindgen-test",
         "wasm-bindgen/wasm-bindgen",

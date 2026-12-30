@@ -23,6 +23,32 @@
       "matchDepNames": ["cross-spawn"],
       "allowedVersions": "<8",
     },
+    {
+      "description": "Maven Central limits the requests of hosted Renovate, so read its metadata from the Google Cloud mirror. These registryUrls replace the ones that a build file declares, so a repository that uses another registry must set its own. Delete the three Maven rules once hosted Renovate uses its own proxy (`renovatebot/renovate` discussion 48599)",
+      "matchManagers": ["maven", "mise"],
+      "matchDatasources": ["maven"],
+      "registryUrls": ["https://maven-central.storage-download.googleapis.com/maven2/"],
+    },
+    {
+      "matchManagers": ["gradle"],
+      "matchDatasources": ["maven"],
+      "registryUrls": [
+        "https://dl.google.com/android/maven2/",
+        "https://maven-central.storage-download.googleapis.com/maven2/",
+      ],
+    },
+    {
+      "description": "Keep the Gradle Plugin Portal except for the plugins it redirects to Maven Central",
+      "matchManagers": ["gradle"],
+      "matchDatasources": ["maven"],
+      "matchDepTypes": ["plugin"],
+      "matchDepNames": ["!com.android.**", "!androidx.**", "!com.google.devtools.ksp"],
+      "registryUrls": [
+        "https://dl.google.com/android/maven2/",
+        "https://maven-central.storage-download.googleapis.com/maven2/",
+        "https://plugins.gradle.org/m2/",
+      ],
+    },
   ],
   "description": "Preset for use with WillBooster and WillBoosterLab repos",
   // The token is a Mend organization secret that exists only in the WillBooster and WillBoosterLab

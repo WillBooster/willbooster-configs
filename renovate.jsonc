@@ -12,21 +12,6 @@
   ],
   "packageRules": [
     {
-      "matchManagers": ["github-actions"],
-      "matchDepTypes": ["action"],
-      "matchPackageNames": ["!WillBooster/**"],
-      "pinDigests": true,
-    },
-    {
-      "description": "In the weekly schedule, the hourly limit of pull requests can keep back the pins every time, and a repository then goes on running whatever a tag points to. A pin changes no version",
-      "matchManagers": ["github-actions"],
-      "matchDepTypes": ["action"],
-      "matchUpdateTypes": ["pinDigest"],
-      "groupName": "GitHub Actions commits",
-      "groupSlug": "pin-actions",
-      "schedule": ["at any time"],
-    },
-    {
       "description": "A cross-spawn override also reaches execa 8 and 9, which import the default export that cross-spawn 8 removed; a direct dependency can use 8",
       "matchDepTypes": ["overrides", "resolutions"],
       "matchDepNames": ["cross-spawn"],

@@ -169,6 +169,7 @@
       "matchDatasources": ["docker"],
       "matchPackageNames": ["quay.io/pypa/manylinux*"],
       "matchCurrentValue": "/^\\d{4}\\.\\d{2}\\.\\d{2}-\\d+$/",
+      "matchJsonata": ["$exists(currentDigest)"],
       "enabled": false,
     },
     {

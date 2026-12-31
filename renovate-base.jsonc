@@ -489,8 +489,9 @@
       "rangeStrategy": "replace",
     },
     {
-      "description": "Afterwards an exact version replaces a tag such as v5. Renovate does not apply the release age to such an update",
+      "description": "Afterwards an exact version replaces a tag such as v5, and likewise a tool version such as 24. Renovate has no date for such an update, only the age of the version that it chose",
       "matchManagers": ["github-actions"],
+      "matchDatasources": ["github-digest", "github-release-attachments", "github-releases", "github-tags"],
       "matchPackageNames": ["!WillBooster/**", "!WillBoosterLab/**", "!exKAZUu/**", "!reviewfixloop/**"],
       "matchUpdateTypes": ["pin"],
       "enabled": false,
@@ -500,6 +501,7 @@
       "matchUpdateTypes": ["pin"],
       "matchCurrentAge": "> 7 days",
       "enabled": true,
+      "minimumReleaseAge": null,
     },
     {
       "description": "Pinning a tag such as node:24-alpine would move it to the newest release without the 7-day wait, because a pin has no release date",

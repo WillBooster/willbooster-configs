@@ -58,7 +58,7 @@
       "pinDigests": true,
     },
     {
-      "description": "GitHub Actions and the tools that they install from GitHub. node and python are left out, because their versions in workflows and mise.toml move together",
+      "description": "GitHub Actions and the tools that they install from GitHub. node is left out, because it has no release age in mise.toml either, and both move together",
       "matchManagers": ["github-actions"],
       "matchDatasources": ["github-digest", "github-release-attachments", "github-releases", "github-tags"],
       "matchPackageNames": [
@@ -67,7 +67,6 @@
         "!exKAZUu/**",
         "!reviewfixloop/**",
         "!actions/node-versions",
-        "!actions/python-versions",
       ],
       "minimumReleaseAge": "7 days",
     },
@@ -501,7 +500,7 @@
       "matchManagers": ["github-actions"],
       "matchDepTypes": ["uses-with"],
       "matchDatasources": ["github-release-attachments", "github-releases"],
-      "matchPackageNames": ["!actions/node-versions", "!actions/python-versions"],
+      "matchPackageNames": ["!actions/node-versions"],
       "matchUpdateTypes": ["pin"],
       "enabled": false,
     },

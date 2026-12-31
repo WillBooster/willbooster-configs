@@ -469,6 +469,14 @@
       "minimumReleaseAgeBehaviour": "timestamp-optional",
     },
     {
+      "description": "Renovate checks the age of these updates when it looks them up, but does not pass the date on to the check of the branch, which would wait forever. Only that check knows the new value, so the lookup still requires a date",
+      "matchManagers": ["github-actions"],
+      "matchDatasources": ["github-digest", "github-tags"],
+      "matchUpdateTypes": ["digest", "pin", "pinDigest"],
+      "matchNewValue": "/./",
+      "minimumReleaseAgeBehaviour": "timestamp-optional",
+    },
+    {
       "matchPackageNames": ["*"],
       "rangeStrategy": "pin",
     },

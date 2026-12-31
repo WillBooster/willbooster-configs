@@ -58,10 +58,17 @@
       "pinDigests": true,
     },
     {
-      "description": "GitHub Actions and the tools that they install from GitHub. The other datasources of this manager have rules of their own or report no release dates, where a release age would stop every update",
+      "description": "GitHub Actions and the tools that they install from GitHub. node and python are left out, because their versions in workflows and mise.toml move together",
       "matchManagers": ["github-actions"],
       "matchDatasources": ["github-digest", "github-release-attachments", "github-releases", "github-tags"],
-      "matchPackageNames": ["!WillBooster/**", "!WillBoosterLab/**", "!exKAZUu/**", "!reviewfixloop/**"],
+      "matchPackageNames": [
+        "!WillBooster/**",
+        "!WillBoosterLab/**",
+        "!exKAZUu/**",
+        "!reviewfixloop/**",
+        "!actions/node-versions",
+        "!actions/python-versions",
+      ],
       "minimumReleaseAge": "7 days",
     },
     {
@@ -490,10 +497,11 @@
       "rangeStrategy": "bump",
     },
     {
-      "description": "Renovate has no date for the exact version that replaces a tool version such as 24, only the age of the version that it chose",
+      "description": "Renovate has no date for the exact version that replaces a tool version such as 1.2, only the age of the version that it chose",
       "matchManagers": ["github-actions"],
       "matchDepTypes": ["uses-with"],
       "matchDatasources": ["github-release-attachments", "github-releases"],
+      "matchPackageNames": ["!actions/node-versions", "!actions/python-versions"],
       "matchUpdateTypes": ["pin"],
       "enabled": false,
     },

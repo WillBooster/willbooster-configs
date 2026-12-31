@@ -39,9 +39,9 @@
   },
   "customManagers": [
     {
-      "description": "The manylinux images that a workflow names in its build matrix, where Renovate does not look for images",
+      "description": "The manylinux images in workflows and actions, also in a build matrix, where Renovate does not look for images",
       "customType": "regex",
-      "managerFilePatterns": ["/^\\.github/workflows/[^/]+\\.ya?ml$/"],
+      "managerFilePatterns": ["/^\\.github/workflows/[^/]+\\.ya?ml$/", "/(?:^|/)action\\.ya?ml$/"],
       "matchStrings": [
         "quay\\.io/(?<packageName>pypa/manylinux\\w+):(?<currentValue>[\\d.-]+)@(?<currentDigest>sha256:[a-f\\d]{64})",
       ],
@@ -164,12 +164,12 @@
       "enabled": false,
     },
     {
-      "description": "Renovate's own manager also finds such an image in the container of a job, but has no release date for it, so leave the image to the custom manager",
+      "description": "Renovate's own manager also finds such an image in the container of a job, but has no release date for it, so let it only add a missing digest, with which the custom manager finds the image",
       "matchManagers": ["github-actions"],
       "matchDatasources": ["docker"],
       "matchPackageNames": ["quay.io/pypa/manylinux*"],
       "matchCurrentValue": "/^\\d{4}\\.\\d{2}\\.\\d{2}-\\d+$/",
-      "matchJsonata": ["$exists(currentDigest)"],
+      "matchUpdateTypes": ["major", "minor", "patch", "digest"],
       "enabled": false,
     },
     {

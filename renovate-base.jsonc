@@ -52,6 +52,21 @@
       "minimumReleaseAge": "7 days",
     },
     {
+      "description": "GitHub Actions and the tools that they install from GitHub. The other datasources of this manager have rules of their own or report no release dates, where a release age would stop every update",
+      "matchManagers": ["github-actions"],
+      "matchDatasources": ["github-releases", "github-tags"],
+      "matchPackageNames": ["!WillBooster/**", "!WillBoosterLab/**", "!exKAZUu/**", "!reviewfixloop/**"],
+      "minimumReleaseAge": "7 days",
+    },
+    {
+      "description": "An action keeps its version and gets a new commit only when somebody moved a published tag, as an attacker would. Renovate dates it by the old release, so a release age does not hold it back. The next version still arrives as a normal update",
+      "matchManagers": ["github-actions"],
+      "matchDatasources": ["github-tags"],
+      "matchPackageNames": ["!WillBooster/**", "!WillBoosterLab/**", "!exKAZUu/**", "!reviewfixloop/**"],
+      "matchUpdateTypes": ["digest"],
+      "enabled": false,
+    },
+    {
       "description": "mise installs conda tools from the conda-forge channel and omits it from the tool name, but the anaconda.org API that Renovate queries needs it",
       "matchManagers": ["mise"],
       "matchDatasources": ["conda"],

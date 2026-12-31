@@ -492,7 +492,7 @@
       "matchManagers": ["github-actions"],
       "matchDatasources": ["github-tags"],
       "matchPackageNames": ["!WillBooster/**", "!WillBoosterLab/**", "!exKAZUu/**", "!reviewfixloop/**"],
-      "matchCurrentValue": "!/^v?\\d+\\.\\d+\\.\\d+-/",
+      "matchCurrentValue": "!/^v?\\d+\\.\\d+(\\.\\d+)?-/",
       "versioning": "semver-coerced",
       "rangeStrategy": "bump",
     },

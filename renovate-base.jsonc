@@ -158,9 +158,17 @@
       "minimumReleaseAge": "7 days",
     },
     {
-      "description": "A dated tag gets a new digest only when somebody moved it, and Renovate dates it by the old release",
+      "description": "A dated tag gets a new digest only when somebody moved it",
       "matchDatasources": ["custom.quay"],
       "matchUpdateTypes": ["digest"],
+      "enabled": false,
+    },
+    {
+      "description": "Renovate's own manager also finds such an image in the container of a job, but has no release date for it, so leave the image to the custom manager",
+      "matchManagers": ["github-actions"],
+      "matchDatasources": ["docker"],
+      "matchPackageNames": ["quay.io/pypa/manylinux*"],
+      "matchCurrentValue": "/^\\d{4}\\.\\d{2}\\.\\d{2}-\\d+$/",
       "enabled": false,
     },
     {

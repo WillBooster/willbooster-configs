@@ -12,12 +12,6 @@
   ],
   "packageRules": [
     {
-      "matchManagers": ["github-actions"],
-      "matchDepTypes": ["action"],
-      "matchPackageNames": ["!WillBooster/**"],
-      "pinDigests": true,
-    },
-    {
       "description": "A cross-spawn override also reaches execa 8 and 9, which import the default export that cross-spawn 8 removed; a direct dependency can use 8",
       "matchDepTypes": ["overrides", "resolutions"],
       "matchDepNames": ["cross-spawn"],

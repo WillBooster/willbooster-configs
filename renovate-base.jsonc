@@ -488,10 +488,11 @@
       "rangeStrategy": "pin",
     },
     {
-      "description": "As a range, a tag such as v5 would stand for the newest version, which the strategy pin would take without the release age. As a version, it is pinned to its commit first, and an ordinary update brings an exact version later. Where v1 is a branch and no tag, only the strategy bump finds newer versions",
+      "description": "As a range, a tag such as v5 would stand for the newest version, which the strategy pin would take without the release age. As a version, it is pinned to its commit first, and an ordinary update brings an exact version later. Where v1 is a branch and no tag, only the strategy bump finds newer versions. A prerelease keeps its versioning, because this one would not tell it from its release",
       "matchManagers": ["github-actions"],
       "matchDatasources": ["github-tags"],
       "matchPackageNames": ["!WillBooster/**", "!WillBoosterLab/**", "!exKAZUu/**", "!reviewfixloop/**"],
+      "matchCurrentValue": "!/^v?\\d+\\.\\d+\\.\\d+-/",
       "versioning": "semver-coerced",
       "rangeStrategy": "bump",
     },

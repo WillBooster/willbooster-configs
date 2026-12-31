@@ -28,6 +28,28 @@
     "lockFileMaintenance": { "enabled": false },
     "automerge": false,
   },
+  "customDatasources": {
+    // Renovate's Docker datasource has no release dates for quay.io, so a release age would stop every update.
+    "quay": {
+      "defaultRegistryUrlTemplate": "https://quay.io/api/v1/repository/{{packageName}}/tag/?limit=100&onlyActiveTags=true",
+      "transformTemplates": [
+        "{\"releases\": tags[name != 'latest'].{\"version\": name, \"digest\": manifest_digest, \"releaseTimestamp\": $fromMillis(start_ts * 1000)}}",
+      ],
+    },
+  },
+  "customManagers": [
+    {
+      "description": "The manylinux images that a workflow names in its build matrix, where Renovate does not look for images",
+      "customType": "regex",
+      "managerFilePatterns": ["/^\\.github/workflows/[^/]+\\.ya?ml$/"],
+      "matchStrings": [
+        "quay\\.io/(?<packageName>pypa/manylinux\\w+):(?<currentValue>[\\d.-]+)@(?<currentDigest>sha256:[a-f\\d]{64})",
+      ],
+      "depNameTemplate": "quay.io/{{packageName}}",
+      "datasourceTemplate": "custom.quay",
+      "versioningTemplate": "regex:^(?<major>\\d{4})\\.(?<minor>\\d{2})\\.(?<patch>\\d{2})-(?<build>\\d+)$",
+    },
+  ],
   "dependencyDashboard": { "autoclose": true },
   "internalChecksFilter": "strict",
   // Renovate matches `matchPackageNames` entries as globs, or as regular expressions when written as
@@ -125,6 +147,21 @@
       "groupSlug": "all-minor",
       "matchPackageNames": ["*"],
       "matchUpdateTypes": ["minor"],
+    },
+    {
+      "description": "One manylinux release has an image for each architecture, and its version is a date, so a new year is no major update",
+      "groupName": "manylinux images",
+      "groupSlug": "manylinux",
+      "matchDatasources": ["custom.quay"],
+      "matchPackageNames": ["pypa/manylinux*"],
+      "separateMajorMinor": false,
+      "minimumReleaseAge": "7 days",
+    },
+    {
+      "description": "A dated tag gets a new digest only when somebody moved it, and Renovate dates it by the old release",
+      "matchDatasources": ["custom.quay"],
+      "matchUpdateTypes": ["digest"],
+      "enabled": false,
     },
     {
       "description": "wb works only with certain cf and @cloudflare/vite-plugin versions, so an update of wb alone can break a repository's Cloudflare commands; separateMajorMinor would put a wb major and a cf minor into two pull requests",

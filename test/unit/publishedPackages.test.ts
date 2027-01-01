@@ -20,7 +20,7 @@ const npmPackSchema = z.tuple([z.object({ filename: z.string() })]);
 const eslintResultsSchema = z.array(
   z.object({
     filePath: z.string(),
-    messages: z.array(z.object({ fatal: z.boolean().optional(), ruleId: z.string().nullable() })),
+    messages: z.array(z.object({ fatal: z.boolean().optional(), ruleId: z.string().nullable(), severity: z.number() })),
   })
 );
 
@@ -151,17 +151,20 @@ export function Effect({ onLoad }) {
     .quiet();
   expect(stdout.toString(), stderr.toString()).not.toBeEmpty();
   const results = eslintResultsSchema.parse(JSON.parse(stdout.toString()));
-  const ruleIds = Object.fromEntries(
-    results.map(({ filePath, messages }) => [path.parse(filePath).name, messages.map(({ ruleId }) => ruleId)])
+  const findings = Object.fromEntries(
+    results.map(({ filePath, messages }) => [
+      path.parse(filePath).name,
+      messages.map(({ ruleId, severity }) => `${severity === 2 ? 'error' : 'warning'} ${ruleId}`),
+    ])
   );
-  expect(ruleIds).toEqual({
+  expect(findings).toEqual({
     right: [],
-    wrong: ['unused-imports/no-unused-vars'],
+    wrong: ['warning unused-imports/no-unused-vars'],
     ...('src/wrongMutation.jsx' in files && {
       rightEffect: [],
-      wrongMutation: [`${name.replace('@willbooster/eslint-config', 'willbooster')}/react-immutability`],
+      wrongMutation: [`error ${name.replace('@willbooster/eslint-config', 'willbooster')}/react-immutability`],
     }),
-    ...('src/wrongImage.jsx' in files && { wrongImage: ['@next/next/no-img-element'] }),
+    ...('src/wrongImage.jsx' in files && { wrongImage: ['warning @next/next/no-img-element'] }),
   });
 }
 

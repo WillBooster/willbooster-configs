@@ -116,6 +116,8 @@ const config = [
         },
       ],
       'unicorn/prefer-top-level-await': 'warn',
+      // The name of `unicorn/prevent-abbreviations` in newer versions of the plugin.
+      'unicorn/name-replacements': 'off',
       'unicorn/prevent-abbreviations': 'off',
     },
   },

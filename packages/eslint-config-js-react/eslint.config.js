@@ -155,7 +155,8 @@ export default [
     // writing to `ref.current` while rendering.
     rules: {
       'react-hooks/globals': 'error',
-      'react-hooks/immutability': 'error',
+      // A warning, because it also rejects an effect that uses a function declared below it.
+      'react-hooks/immutability': 'warn',
       // Unlike the rule of `@eslint-react`, it also finds a setter called through a helper or `useMemo`.
       'react-hooks/set-state-in-render': 'error',
     },

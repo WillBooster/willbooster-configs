@@ -11,6 +11,26 @@ import eslintPluginUnicorn from 'eslint-plugin-unicorn';
 import eslintPluginUnusedImports from 'eslint-plugin-unused-imports';
 import globals from 'globals';
 
+/**
+ * `react-hooks/immutability` without its second check, which has no option of its own and rejects valid code:
+ * an effect that uses a function declared below it. It is a rule of a separate plugin, because ESLint refuses
+ * a changed `react-hooks` plugin in a project that registers the original one.
+ */
+const reactImmutabilityRule = {
+  ...eslintPluginReactHooks.rules.immutability,
+  create: (context) =>
+    eslintPluginReactHooks.rules.immutability.create(
+      Object.create(context, {
+        report: {
+          value: (descriptor) => {
+            if (!descriptor.message.includes('Cannot access variable before it is declared'))
+              context.report(descriptor);
+          },
+        },
+      })
+    ),
+};
+
 /** Copied from `packages/eslint-config-js/eslint.config.js` to keep this published config self-contained. */
 const jsConfig = [
   // Note: don't merge the below two objects!
@@ -152,14 +172,14 @@ export default [
   {
     plugins: {
       'react-hooks': eslintPluginReactHooks,
+      willbooster: { rules: { 'react-immutability': reactImmutabilityRule } },
     },
     // The mistakes that `@eslint-react` does not find, or finds only in part. The remaining rules of the preset
     // are off, because they also reject common code or repeat `@eslint-react`.
     rules: {
       'react-hooks/globals': 'error',
       'react-hooks/hooks': 'error',
-      // A warning, because it also rejects an effect that uses a function declared below it.
-      'react-hooks/immutability': 'warn',
+      'willbooster/react-immutability': 'error',
       // Unlike the rule of `@eslint-react`, it also finds a setter called through a helper or `useMemo`.
       'react-hooks/set-state-in-render': 'error',
       'react-hooks/use-memo': 'error',

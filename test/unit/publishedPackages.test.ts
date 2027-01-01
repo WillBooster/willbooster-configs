@@ -88,7 +88,10 @@ async function install(
 ): Promise<string> {
   const packedDirPath = path.join(projectDirPath, 'node_modules', name);
   fs.mkdirSync(packedDirPath, { recursive: true });
-  for (const dependency of Object.keys({ ...dependencies, ...peerDependencies })) {
+  const declaredDependencies = Object.keys({ ...dependencies, ...peerDependencies });
+  // The sample project for a React config uses React itself.
+  if (declaredDependencies.includes('eslint-plugin-react-hooks')) declaredDependencies.push('react');
+  for (const dependency of declaredDependencies) {
     const installedDirPath = [dirPath, path.resolve(packagesDirPath, '..')]
       .map((baseDirPath) => path.join(baseDirPath, 'node_modules', dependency))
       .find((candidatePath) => fs.existsSync(candidatePath));
@@ -117,6 +120,25 @@ async function expectEslintToReportMistake(
     'tsconfig.json': '{ "compilerOptions": { "module": "NodeNext", "strict": true }, "include": ["src"] }',
     [`src/right.${extension}`]: "export { used } from './wrong.js';\n",
     [`src/wrong.${extension}`]: 'const unused = 1;\nexport const used = 1;\n',
+    ...(peerDependencies['eslint-plugin-react-hooks'] && {
+      'src/rightEffect.jsx': `import { useEffect } from 'react';
+
+export function Effect({ onLoad }) {
+  useEffect(() => {
+    load();
+  });
+  function load() {
+    onLoad();
+  }
+  return <p>a</p>;
+}
+`,
+      'src/wrongMutation.jsx': `export function Mutation({ item }) {
+  item.value = 1;
+  return <p>{item.value}</p>;
+}
+`,
+    }),
     ...(peerDependencies['@next/eslint-plugin-next'] && {
       'src/wrongImage.jsx': 'export function Image() {\n  return <img alt="" src="/a.png" />;\n}\n',
     }),
@@ -135,6 +157,7 @@ async function expectEslintToReportMistake(
   expect(ruleIds).toEqual({
     right: [],
     wrong: ['unused-imports/no-unused-vars'],
+    ...('src/wrongMutation.jsx' in files && { rightEffect: [], wrongMutation: ['willbooster/react-immutability'] }),
     ...('src/wrongImage.jsx' in files && { wrongImage: ['@next/next/no-img-element'] }),
   });
 }

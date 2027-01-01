@@ -1,6 +1,7 @@
 {
   "name": "@willbooster/biome-config",
   "version": "0.0.0-semantically-released",
+  "private": true,
   "description": "Biome config for WillBooster projects",
   "license": "Apache-2.0",
   "author": "WillBooster Inc.",
@@ -13,10 +14,6 @@
     "biome.jsonc"
   ],
   "main": "biome.jsonc",
-  "publishConfig": {
-    "access": "public",
-    "registry": "https://registry.npmjs.org/"
-  },
   "scripts": {
     "cleanup": "bun wb lint --fix --format",
     "format": "bun wb lint --format",

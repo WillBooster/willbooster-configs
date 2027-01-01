@@ -128,14 +128,16 @@ const config = [
     plugins: {
       'react-hooks': eslintPluginReactHooks,
     },
-    // `@eslint-react` covers the other mistakes that break React. The remaining rules reject common code, such as
-    // writing to `ref.current` while rendering.
+    // The mistakes that `@eslint-react` does not find, or finds only in part. The remaining rules of the preset
+    // are off, because they also reject common code or repeat `@eslint-react`.
     rules: {
       'react-hooks/globals': 'error',
+      'react-hooks/hooks': 'error',
       // A warning, because it also rejects an effect that uses a function declared below it.
       'react-hooks/immutability': 'warn',
       // Unlike the rule of `@eslint-react`, it also finds a setter called through a helper or `useMemo`.
       'react-hooks/set-state-in-render': 'error',
+      'react-hooks/use-memo': 'error',
     },
   },
   {

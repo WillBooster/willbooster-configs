@@ -115,7 +115,7 @@ async function expectEslintToReportMistake(
     'eslint.config.js': `export { default } from '${name}';\n`,
     'package.json': '{ "type": "module" }',
     'tsconfig.json': '{ "compilerOptions": { "module": "NodeNext", "strict": true }, "include": ["src"] }',
-    [`src/right.${extension}`]: 'export const used = 1;\n',
+    [`src/right.${extension}`]: "export { used } from './wrong.js';\n",
     [`src/wrong.${extension}`]: 'const unused = 1;\nexport const used = 1;\n',
     ...(peerDependencies['@next/eslint-plugin-next'] && {
       'src/wrongImage.jsx': 'export function Image() {\n  return <img alt="" src="/a.png" />;\n}\n',

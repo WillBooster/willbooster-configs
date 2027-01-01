@@ -37,7 +37,7 @@
     "@types/bun": "1.5.0",
     "@types/node": "26.6.12",
     "@willbooster/shared": "*",
-    "@willbooster/wb": "26.0.2",
+    "@willbooster/wb": "26.1.0",
     "oxlint": "1.99.0",
     "oxlint-tsgolint": "7.1.2000",
     "use-immer": "0.11.0"

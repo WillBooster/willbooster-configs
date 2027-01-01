@@ -27,7 +27,7 @@
   },
   "devDependencies": {
     "@types/babel__core": "7.20.5",
-    "@willbooster/wb": "26.0.2",
+    "@willbooster/wb": "26.1.0",
     "core-js": "3.52.0"
   },
   "peerDependencies": {

@@ -11,12 +11,12 @@ import eslintPluginUnicorn from 'eslint-plugin-unicorn';
 import eslintPluginUnusedImports from 'eslint-plugin-unused-imports';
 import globals from 'globals';
 
-// `@eslint-react` already has the two rules that are left out.
-const {
-  'react-hooks/exhaustive-deps': _exhaustiveDeps,
-  'react-hooks/rules-of-hooks': _rulesOfHooks,
-  ...reactCompilerRules
-} = eslintPluginReactHooks.configs.flat.recommended.rules;
+// `@eslint-react` has its own version of the rules that are left out.
+const reactCompilerRules = Object.fromEntries(
+  Object.entries(eslintPluginReactHooks.configs.flat.recommended.rules).filter(
+    ([name]) => !(name.replace('react-hooks/', '@eslint-react/') in eslintPluginReact.configs.recommended.rules)
+  )
+);
 
 /** Copied from `packages/eslint-config-js/eslint.config.js` to keep this published config self-contained. */
 const jsConfig = [

@@ -15,18 +15,15 @@ import eslintPluginUnusedImports from 'eslint-plugin-unused-imports';
 import globals from 'globals';
 import tseslint from 'typescript-eslint';
 
-// `@eslint-react` already has the two rules that are left out.
-const {
-  'react-hooks/exhaustive-deps': _exhaustiveDeps,
-  'react-hooks/rules-of-hooks': _rulesOfHooks,
-  ...reactCompilerRules
-} = eslintPluginReactHooks.configs.flat.recommended.rules;
-
-const { flatConfig: eslintPluginNextFlatConfig } = eslintPluginNext;
+// `@eslint-react` has its own version of the rules that are left out.
+const reactCompilerRules = Object.fromEntries(
+  Object.entries(eslintPluginReactHooks.configs.flat.recommended.rules).filter(
+    ([name]) => !(name.replace('react-hooks/', '@eslint-react/') in eslintPluginReact.configs.recommended.rules)
+  )
+);
 
 const config = [
-  // Since eslintPluginNextFlatConfig.coreWebVitals does not work on Next.js 16 beta.
-  ...[eslintPluginNextFlatConfig?.coreWebVitals].filter(Boolean),
+  eslintPluginNext.configs['core-web-vitals'],
 
   // We import configs of eslint-config-js/js-react/ts/ts-react manually so
   // the Next.js rules layer on top of our standard setups powered by

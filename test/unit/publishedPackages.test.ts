@@ -21,6 +21,13 @@ const eslintResultsSchema = z.array(
   })
 );
 
+const babelConfigFiles = [
+  'babel.config.cjs',
+  'babel.corejs.config.cjs',
+  'babel.corejs.react.config.cjs',
+  'babel.react.config.cjs',
+];
+
 const packagesDirPath = path.resolve(import.meta.dirname, '../../packages');
 const publicPackages = fs
   .readdirSync(packagesDirPath)
@@ -48,6 +55,11 @@ test.each(publicPackages)(
         packedFiles.filter((file) => glob.match(file)),
         `${pattern} of ${publicPackage.name}`
       ).not.toBeEmpty();
+    }
+
+    // Their `files` entry is a pattern, which still matches when one of them is missing.
+    if (publicPackage.name === '@willbooster/babel-configs') {
+      expect(packedFiles).toEqual(expect.arrayContaining(babelConfigFiles));
     }
 
     for (const file of packedFiles) {
@@ -86,6 +98,9 @@ async function expectEslintToReportMistake(
     'tsconfig.json': '{ "compilerOptions": { "module": "NodeNext", "strict": true }, "include": ["src"] }',
     [`src/right.${extension}`]: 'export const used = 1;\n',
     [`src/wrong.${extension}`]: 'const unused = 1;\nexport const used = 1;\n',
+    ...(peerDependencies?.['@next/eslint-plugin-next'] && {
+      'src/wrongImage.jsx': 'export function Image() {\n  return <img alt="" src="/a.png" />;\n}\n',
+    }),
   };
   for (const [file, content] of Object.entries(files)) fs.writeFileSync(path.join(projectDirPath, file), content);
 
@@ -100,7 +115,11 @@ async function expectEslintToReportMistake(
   const ruleIds = Object.fromEntries(
     results.map(({ filePath, messages }) => [path.parse(filePath).name, messages.map(({ ruleId }) => ruleId)])
   );
-  expect(ruleIds).toEqual({ right: [], wrong: ['unused-imports/no-unused-vars'] });
+  expect(ruleIds).toEqual({
+    right: [],
+    wrong: ['unused-imports/no-unused-vars'],
+    ...('src/wrongImage.jsx' in files && { wrongImage: ['@next/next/no-img-element'] }),
+  });
 }
 
 function readManifest(dirPath: string): z.infer<typeof manifestSchema> {

@@ -63,9 +63,8 @@ test.each(publicPackages)(
       ).not.toBeEmpty();
     }
 
-    // Their `files` entry is a pattern, which still matches when one of them is missing.
     if (publicPackage.name === '@willbooster/babel-configs') {
-      expect(packedFiles).toEqual(expect.arrayContaining(babelConfigFiles));
+      for (const file of babelConfigFiles) await expectBabelToTransform(path.join(packedDirPath, file), projectDirPath);
     }
 
     for (const file of packedFiles) {
@@ -105,6 +104,18 @@ async function install(
   const [{ filename }] = npmPackSchema.parse(output);
   await Bun.$`tar -xzf ${path.join(projectDirPath, filename)} --strip-components 1`.cwd(packedDirPath);
   return packedDirPath;
+}
+
+/** In a process of its own, because the configs change the object that they share. */
+async function expectBabelToTransform(configPath: string, projectDirPath: string): Promise<void> {
+  const script = `
+    const { transformSync } = require('@babel/core');
+    const { code } = transformSync('const value: number = 1_000; console.log(value);', {
+      babelrc: false, configFile: process.argv[1], envName: 'production', filename: 'input.ts',
+    });
+    console.log(code);`;
+  const { stderr, stdout } = await Bun.$`node -e ${script} ${configPath}`.cwd(projectDirPath).nothrow().quiet();
+  expect(stdout.toString(), stderr.toString()).toMatch(/^(?:const|var) value = (?:1_?000|1000);$/mu);
 }
 
 async function expectEslintToReportMistake(

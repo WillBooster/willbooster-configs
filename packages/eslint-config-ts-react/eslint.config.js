@@ -159,6 +159,8 @@ const jsReactConfig = [
     rules: {
       'react-hooks/globals': 'error',
       'react-hooks/immutability': 'error',
+      // Unlike the rule of `@eslint-react`, it also finds a setter called through a helper or `useMemo`.
+      'react-hooks/set-state-in-render': 'error',
     },
   },
   {

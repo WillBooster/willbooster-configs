@@ -157,7 +157,10 @@ export function Effect({ onLoad }) {
   expect(ruleIds).toEqual({
     right: [],
     wrong: ['unused-imports/no-unused-vars'],
-    ...('src/wrongMutation.jsx' in files && { rightEffect: [], wrongMutation: ['willbooster/react-immutability'] }),
+    ...('src/wrongMutation.jsx' in files && {
+      rightEffect: [],
+      wrongMutation: [`${name.replace('@willbooster/eslint-config', 'willbooster')}/react-immutability`],
+    }),
     ...('src/wrongImage.jsx' in files && { wrongImage: ['@next/next/no-img-element'] }),
   });
 }

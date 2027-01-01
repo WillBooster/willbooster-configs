@@ -17,7 +17,7 @@ import tseslint from 'typescript-eslint';
 /**
  * `react-hooks/immutability` without its second check, which has no option of its own and rejects valid code:
  * an effect that uses a function declared below it. It is a rule of a separate plugin, because ESLint refuses
- * a changed `react-hooks` plugin in a project that registers the original one.
+ * two different plugins of the same name in a project, also when it combines several of these configs.
  */
 const reactImmutabilityRule = {
   ...eslintPluginReactHooks.rules.immutability,
@@ -175,14 +175,14 @@ const jsReactConfig = [
   {
     plugins: {
       'react-hooks': eslintPluginReactHooks,
-      willbooster: { rules: { 'react-immutability': reactImmutabilityRule } },
+      'willbooster-ts-react': { rules: { 'react-immutability': reactImmutabilityRule } },
     },
     // The mistakes that `@eslint-react` does not find, or finds only in part. The remaining rules of the preset
     // are off, because they also reject common code or repeat `@eslint-react`.
     rules: {
       'react-hooks/globals': 'error',
       'react-hooks/hooks': 'error',
-      'willbooster/react-immutability': 'error',
+      'willbooster-ts-react/react-immutability': 'error',
       // Unlike the rule of `@eslint-react`, it also finds a setter called through a helper or `useMemo`.
       'react-hooks/set-state-in-render': 'error',
       'react-hooks/use-memo': 'error',

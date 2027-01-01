@@ -43,6 +43,12 @@
         "https://plugins.gradle.org/m2/",
       ],
     },
+    {
+      "description": "A course keeps the code of its exercises in subfolders. Learners see it, and the judge runs it with fixed versions, so only the root folder and .github are updated. This rule comes last, because a later rule could enable an update again",
+      "matchRepositories": ["*/*-course", "*/*-courses"],
+      "matchFileNames": ["*/**", "!.github/**"],
+      "enabled": false,
+    },
   ],
   "description": "Preset for use with WillBooster and WillBoosterLab repos",
   // The token is a Mend organization secret that exists only in the WillBooster and WillBoosterLab

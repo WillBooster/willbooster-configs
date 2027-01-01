@@ -26,7 +26,7 @@ const reactImmutabilityRule = {
       Object.create(context, {
         report: {
           value: (descriptor) => {
-            if (!descriptor.message.includes('Cannot access variable before it is declared'))
+            if (!descriptor.message.startsWith('Error: Cannot access variable before it is declared'))
               context.report(descriptor);
           },
         },

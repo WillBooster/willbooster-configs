@@ -30,7 +30,7 @@
     "verify-full": "bun wb verify --full"
   },
   "devDependencies": {
-    "@willbooster/wb": "26.0.2",
+    "@willbooster/wb": "26.1.0",
     "oxlint": "1.99.0",
     "oxlint-tsgolint": "7.1.2000"
   }

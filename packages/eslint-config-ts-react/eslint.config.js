@@ -14,13 +14,6 @@ import eslintPluginUnusedImports from 'eslint-plugin-unused-imports';
 import globals from 'globals';
 import tseslint from 'typescript-eslint';
 
-// `@eslint-react` has its own version of the rules that are left out.
-const reactCompilerRules = Object.fromEntries(
-  Object.entries(eslintPluginReactHooks.configs.flat.recommended.rules).filter(
-    ([name]) => !(name.replace('react-hooks/', '@eslint-react/') in eslintPluginReact.configs.recommended.rules)
-  )
-);
-
 /** Copied from `packages/eslint-config-js/eslint.config.js` to keep this published config self-contained. */
 const jsConfig = [
   // Note: don't merge the below two objects!
@@ -161,7 +154,12 @@ const jsReactConfig = [
     plugins: {
       'react-hooks': eslintPluginReactHooks,
     },
-    rules: reactCompilerRules,
+    // `@eslint-react` covers the other mistakes that break React. The remaining rules reject common code, such as
+    // writing to `ref.current` while rendering.
+    rules: {
+      'react-hooks/globals': 'error',
+      'react-hooks/immutability': 'error',
+    },
   },
   {
     plugins: {

@@ -1,15 +1,18 @@
 import { afterAll, expect, test } from 'bun:test';
 import fs from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
 
 import { z } from 'zod';
 
+const dependenciesSchema = z.record(z.string(), z.string()).default({});
 const manifestSchema = z.looseObject({
+  dependencies: dependenciesSchema,
   exports: z.unknown().optional(),
-  files: z.array(z.string()),
+  files: z.array(z.string()).default([]),
   main: z.string().optional(),
   name: z.string(),
-  peerDependencies: z.record(z.string(), z.string()).optional(),
+  peerDependencies: dependenciesSchema,
   private: z.boolean().optional(),
   types: z.string().optional(),
 });
@@ -35,16 +38,19 @@ const publicPackages = fs
   .filter((dirPath) => fs.existsSync(path.join(dirPath, 'package.json')))
   .map((dirPath) => ({ dirPath, manifest: readManifest(dirPath) }))
   .filter(({ manifest }) => !manifest.private)
-  .map(({ dirPath, manifest }) => ({ ...manifest, dirPath, tempDirPath: path.join(dirPath, '.tmp/published') }));
+  .map(({ dirPath, manifest }) => ({ ...manifest, dirPath }));
 
+// Outside the repository, a package finds only the dependencies it declares.
+const tempDirPath = fs.realpathSync(fs.mkdtempSync(path.join(os.tmpdir(), 'published-packages-')));
 afterAll(() => {
-  for (const { tempDirPath } of publicPackages) fs.rmSync(tempDirPath, { force: true, recursive: true });
+  fs.rmSync(tempDirPath, { force: true, recursive: true });
 });
 
 test.each(publicPackages)(
   'the packed $name can be used',
   async (publicPackage) => {
-    const packedDirPath = await pack(publicPackage);
+    const projectDirPath = path.join(tempDirPath, path.basename(publicPackage.dirPath));
+    const packedDirPath = await install(publicPackage, projectDirPath);
     const packedFiles = fs.readdirSync(packedDirPath, { recursive: true, encoding: 'utf8' });
 
     const { exports, files, main, types } = publicPackage;
@@ -70,43 +76,54 @@ test.each(publicPackages)(
       }
     }
 
-    if (publicPackage.peerDependencies?.eslint) await expectEslintToReportMistake(publicPackage, packedDirPath);
+    if (files.includes('eslint.config.js')) await expectEslintToReportMistake(publicPackage, projectDirPath);
   },
   60_000
 );
 
-/** Unpacks into the package's directory, from where the packed files find the installed peer dependencies. */
-async function pack({ dirPath, tempDirPath }: (typeof publicPackages)[number]): Promise<string> {
-  fs.rmSync(tempDirPath, { force: true, recursive: true });
-  fs.mkdirSync(tempDirPath, { recursive: true });
-  const output = await Bun.$`npm pack --ignore-scripts --json --pack-destination ${tempDirPath}`.cwd(dirPath).json();
+/** Unpacks the package into a project that has only the dependencies the package declares. */
+async function install(
+  { dependencies, dirPath, name, peerDependencies }: (typeof publicPackages)[number],
+  projectDirPath: string
+): Promise<string> {
+  const packedDirPath = path.join(projectDirPath, 'node_modules', name);
+  fs.mkdirSync(packedDirPath, { recursive: true });
+  for (const dependency of Object.keys({ ...dependencies, ...peerDependencies })) {
+    const installedDirPath = [dirPath, path.resolve(packagesDirPath, '..')]
+      .map((baseDirPath) => path.join(baseDirPath, 'node_modules', dependency))
+      .find((candidatePath) => fs.existsSync(candidatePath));
+    if (!installedDirPath) continue;
+    const linkPath = path.join(projectDirPath, 'node_modules', dependency);
+    fs.mkdirSync(path.dirname(linkPath), { recursive: true });
+    fs.symlinkSync(fs.realpathSync(installedDirPath), linkPath);
+  }
+
+  const output = await Bun.$`npm pack --ignore-scripts --json --pack-destination ${projectDirPath}`.cwd(dirPath).json();
   const [{ filename }] = npmPackSchema.parse(output);
-  await Bun.$`tar -xzf ${filename}`.cwd(tempDirPath);
-  return path.join(tempDirPath, 'package');
+  await Bun.$`tar -xzf ${path.join(projectDirPath, filename)} --strip-components 1`.cwd(packedDirPath);
+  return packedDirPath;
 }
 
 async function expectEslintToReportMistake(
-  { dirPath, peerDependencies, tempDirPath }: (typeof publicPackages)[number],
-  packedDirPath: string
+  { name, peerDependencies }: (typeof publicPackages)[number],
+  projectDirPath: string
 ): Promise<void> {
-  const extension = peerDependencies?.['typescript-eslint'] ? 'ts' : 'js';
-  const projectDirPath = path.join(tempDirPath, 'project');
-  fs.mkdirSync(path.join(projectDirPath, 'src'), { recursive: true });
+  const extension = peerDependencies['typescript-eslint'] ? 'ts' : 'js';
+  fs.mkdirSync(path.join(projectDirPath, 'src'));
   const files = {
     '.gitignore': 'node_modules\n',
+    'eslint.config.js': `export { default } from '${name}';\n`,
     'package.json': '{ "type": "module" }',
     'tsconfig.json': '{ "compilerOptions": { "module": "NodeNext", "strict": true }, "include": ["src"] }',
     [`src/right.${extension}`]: 'export const used = 1;\n',
     [`src/wrong.${extension}`]: 'const unused = 1;\nexport const used = 1;\n',
-    ...(peerDependencies?.['@next/eslint-plugin-next'] && {
+    ...(peerDependencies['@next/eslint-plugin-next'] && {
       'src/wrongImage.jsx': 'export function Image() {\n  return <img alt="" src="/a.png" />;\n}\n',
     }),
   };
   for (const [file, content] of Object.entries(files)) fs.writeFileSync(path.join(projectDirPath, file), content);
 
-  const eslintPath = path.join(dirPath, 'node_modules/eslint/bin/eslint.js');
-  const configPath = path.join(packedDirPath, 'eslint.config.js');
-  const { stderr, stdout } = await Bun.$`node ${eslintPath} --config ${configPath} --format json src`
+  const { stderr, stdout } = await Bun.$`node node_modules/eslint/bin/eslint.js --format json src`
     .cwd(projectDirPath)
     .nothrow()
     .quiet();
@@ -124,8 +141,7 @@ async function expectEslintToReportMistake(
 
 function readManifest(dirPath: string): z.infer<typeof manifestSchema> {
   const content = fs.readFileSync(path.join(dirPath, 'package.json'), 'utf8');
-  const manifest: unknown = JSON.parse(content);
-  return manifestSchema.parse({ files: [], ...z.looseObject({}).parse(manifest) });
+  return manifestSchema.parse(JSON.parse(content));
 }
 
 function listStrings(value: unknown): string[] {

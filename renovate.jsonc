@@ -7,6 +7,15 @@
   // GitHub can merge two green PRs tested against the same base, leaving duplicate paths in bun.lock.
   // Let Renovate rebase before merging. A mixed group takes its branch settings from one update.
   "platformAutomerge": false,
+  // Automated merges run between 00:00 and 02:00 in the inherited Asia/Tokyo timezone. Cron syntax
+  // avoids text phrases such as "after 0am" or "every day" that Renovate's @breejs/later parser rejects
+  // while renovate-config-validator skips automergeSchedule, which makes Renovate fall back to merging
+  // at any time; setting vulnerabilityAlerts.automergeSchedule explicitly keeps alert auto-merges in
+  // the same window even if an extending repository overrides top-level automergeSchedule.
+  "automergeSchedule": ["* 0-1 * * *"],
+  "vulnerabilityAlerts": {
+    "automergeSchedule": ["* 0-1 * * *"],
+  },
   "prBodyNotes": [
     "If you push a fix, Renovate stops updating this branch and its `renovate/stability-days` check. Keep the branch up to date and arrange a manual merge after CI and any required review. Before merging, verify the applicable minimum age at the release source if the check is missing or pending. If no date is available, request a manual decision.",
   ],

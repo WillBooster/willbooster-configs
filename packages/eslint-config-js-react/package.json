@@ -32,7 +32,7 @@
   "devDependencies": {
     "@eslint-react/eslint-plugin": "5.30.10",
     "@eslint/js": "10.0.1",
-    "@willbooster/wb": "26.5.0",
+    "@willbooster/wb": "26.5.1",
     "eslint": "10.17.0",
     "eslint-config-flat-gitignore": "2.4.0",
     "eslint-config-prettier": "10.2.0",

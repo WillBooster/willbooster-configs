@@ -588,6 +588,6 @@
       "allowedVersions": "<7",
     },
   ],
-  "schedule": ["after 5am on Saturday"],
+  "schedule": ["after 7am on Saturday"],
   "timezone": "Asia/Tokyo",
 }

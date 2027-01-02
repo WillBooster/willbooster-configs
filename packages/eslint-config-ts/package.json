@@ -38,7 +38,7 @@
     "@types/bun": "1.5.0",
     "@types/node": "26.6.12",
     "@willbooster/shared": "*",
-    "@willbooster/wb": "26.5.0",
+    "@willbooster/wb": "26.5.1",
     "eslint": "10.17.0",
     "eslint-config-flat-gitignore": "2.4.0",
     "eslint-config-prettier": "10.2.0",

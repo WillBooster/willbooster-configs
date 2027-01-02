@@ -42,7 +42,7 @@
     "@types/node": "26.6.12",
     "@types/react": "19.3.4",
     "@willbooster/shared": "*",
-    "@willbooster/wb": "26.1.0",
+    "@willbooster/wb": "26.5.0",
     "eslint": "10.17.0",
     "eslint-config-flat-gitignore": "2.4.0",
     "eslint-config-prettier": "10.2.0",
